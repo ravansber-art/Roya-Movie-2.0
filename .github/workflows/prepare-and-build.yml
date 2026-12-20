@@ -21,7 +21,7 @@ jobs:
 
       - name: Extract project source
         run: |
-       unzip -o "Roya-Movie-2.0-Source(1).zip" -d extracted
+         unzip -o "Roya-Movie-2.0-Source(1).zip" -d extracted
           cp -a extracted/. .
           rm -rf extracted
 
