@@ -4,7 +4,7 @@ name: Prepare and Build Roya Movie
 on:
   push:
     paths:
-      - 'Roya-Movie-0.6.0-Source-Fixed.zip'
+      - 'RoyaMovie-0.7.0-Upload-Package.zip'
       - '.github/workflows/prepare-and-build.yml'
   workflow_dispatch:
 
@@ -21,7 +21,7 @@ jobs:
 
       - name: Extract project source
         run: |
-          unzip -o "Roya-Movie-0.6.0-Source-Fixed.zip" -d extracted
+          unzip -o "RoyaMovie-0.7.0-Upload-Package.zip" -d extracted
           cp -a extracted/. .
           rm -rf extracted
 
@@ -56,7 +56,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: RoyaMovie-0.6.0-APK
+          name: RoyaMovie-0.7.0-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           
