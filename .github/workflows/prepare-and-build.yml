@@ -4,7 +4,7 @@ name: Prepare and Build Roya Movie
 on:
   push:
     paths:
-      - 'Roya-Movie-0.6.0-Source.zip'
+      - 'Roya-Movie-0.6.0-Source-Fixed.zip'
       - '.github/workflows/prepare-and-build.yml'
   workflow_dispatch:
 
