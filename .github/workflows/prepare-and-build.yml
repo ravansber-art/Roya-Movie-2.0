@@ -23,12 +23,25 @@ jobs:
         run: |
           mkdir -p extracted
           unzip -o "RoyaMovie-0.7.0-Upload-Package.zip" -d extracted
-          PROJECT_DIR="$(find extracted -type f \( -name settings.gradle -o -name settings.gradle.kts \) -printf '%h\n' | head -n 1)"
-          if [ -z "$PROJECT_DIR" ]; then
-            echo "Gradle project not found in ZIP"
-            find extracted -maxdepth 4 -type f | head -n 100
+
+          SOURCE_ZIP="$(find extracted -type f -name '*Source.zip' | head -n 1)"
+
+          if [ -z "$SOURCE_ZIP" ]; then
+            echo "Source ZIP not found"
             exit 1
           fi
+
+          mkdir -p extracted/source
+          unzip -o "$SOURCE_ZIP" -d extracted/source
+
+          PROJECT_DIR="$(find extracted/source -type f \( -name settings.gradle -o -name settings.gradle.kts \) -printf '%h\n' | head -n 1)"
+
+          if [ -z "$PROJECT_DIR" ]; then
+            echo "Gradle project not found"
+            find extracted/source -maxdepth 5 -type f | head -n 100
+            exit 1
+          fi
+
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
           echo "Found project at: $PROJECT_DIR"
 
